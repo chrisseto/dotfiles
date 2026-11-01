@@ -4,15 +4,16 @@
 , ...
 }:
 let
-  unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  llm-agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
 
   imports = [
     ezModules.nvim
     ezModules.claude
-    inputs.ledecky.homeManagerModules.default
   ];
 
-  services.ledecky.enable = true;
+  home.packages = [
+    llm-agents.claude-code
+  ];
 }

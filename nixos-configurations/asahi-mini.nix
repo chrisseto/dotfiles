@@ -9,6 +9,7 @@
   imports = [
     ezModules.nas
     ezModules.gerrit
+    # ezModules.logseq
     inputs.microvm.nixosModules.host
     inputs.quadlet-nix.nixosModules.default
     inputs.nixos-apple-silicon.nixosModules.apple-silicon-support
@@ -19,6 +20,9 @@
   # hardware.asahi.peripheralFirmwareDirectory = ./firmware;
   hardware.asahi.enable = true;
   hardware.asahi.extractPeripheralFirmware = false;
+
+  # Support for vulkan drivers.
+  hardware.graphics.enable = true;
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.configurationLimit = 3;
@@ -114,16 +118,6 @@
     zsh
   ];
 
-  # Create /etc/zshrc that loads the nix-darwin environment.
-  programs.zsh.enable = true;
-  programs.fish.enable = true;
-
-  environment.shells = [ pkgs.fish pkgs.bash pkgs.zsh ];
-  users.defaultUserShell = pkgs.fish;
-
-  nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
@@ -153,6 +147,18 @@
       # updateFlake = "git+file:///home/chrisseto/.nixpkgs";
     };
   };
+
+  # services.logseq-sync = {
+  #   enable = true;
+  #   persistencePath = "/external/logseq/";
+  # };
+
+  security.sudo.extraRules = [{
+    users = [ "chrisseto" ];
+    commands = [
+      { command = "ALL"; options = [ "NOPASSWD" ]; }
+    ];
+  }];
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.chrisseto = {

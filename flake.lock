@@ -208,29 +208,6 @@
         "type": "github"
       }
     },
-    "ledecky": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793022284,
-        "narHash": "sha256-eR2f8gOvLhhvXoJ2UpcCMGfjWPMrFo9yPqPaoUjyDmQ=",
-        "owner": "chrisseto",
-        "repo": "ledecky",
-        "rev": "65cee043f6146e6fbc3238e86d37496be1f52969",
-        "type": "github"
-      },
-      "original": {
-        "owner": "chrisseto",
-        "repo": "ledecky",
-        "type": "github"
-      }
-    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -434,7 +411,6 @@
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",
         "inspect": "inspect",
-        "ledecky": "ledecky",
         "llm-agents": "llm-agents",
         "microvm": "microvm",
         "nixos-apple-silicon": "nixos-apple-silicon",

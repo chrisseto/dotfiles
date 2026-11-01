@@ -28,7 +28,6 @@ in
     "fs.aio-max-nr" = 20971520;
   };
 
-
   fileSystems."/home" = {
     # Must match device name from the volume attachment resource.
     device = "/dev/sdf";
@@ -37,8 +36,6 @@ in
     autoResize = true;
     options = [ "nofail" ];
   };
-
-  programs.fish.enable = true;
 
   environment.systemPackages = with pkgs; [
     tmux # Required for running daemons easily
@@ -84,10 +81,6 @@ in
   };
 
   nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
     trusted-users = [
       "root"
       "@wheel"
@@ -107,7 +100,6 @@ in
 
   nix.optimise.automatic = true;
 
-  nixpkgs.config.allowUnfree = true;
   nixpkgs.hostPlatform = "aarch64-linux";
 
   systemd.services.seed-dotfiles =

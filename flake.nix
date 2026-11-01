@@ -10,9 +10,6 @@
     llm-agents.inputs.flake-parts.follows = "flake-parts";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs-unstable";
     llm-agents.inputs.systems.follows = "systems";
-    ledecky.url = "github:chrisseto/ledecky";
-    ledecky.inputs.nixpkgs.follows = "nixpkgs";
-    ledecky.inputs.flake-utils.follows = "flake-utils";
 
     microvm = {
       url = "github:microvm-nix/microvm.nix";

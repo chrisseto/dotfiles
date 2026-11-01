@@ -1,6 +1,8 @@
 # vi: ft=dockerfile
 
-FROM docker.io/nousresearch/hermes-agent:v2026.8.19
+ARG VERSION
+
+FROM docker.io/nousresearch/hermes-agent:${VERSION}
 
 # https://hermes-agent.nousresearch.com/docs/user-guide/docker#durable-installs--build-a-derived-image
 
@@ -17,6 +19,9 @@ RUN cd /opt/hermes && \
     grep -q -- "--insecure" /etc/s6-overlay/s6-rc.d/dashboard/run && \
     rm -f /tmp/dashboard-insecure.patch
 
+# Exta deps for TTS and STT.
+RUN uv pip install faster-whisper
+RUN uv tool install edge-tts
 
 # Drop back to hermes for running.
 USER hermes
