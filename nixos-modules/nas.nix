@@ -1,9 +1,16 @@
 { pkgs
 , lib
 , config
+, ezModules
 , ...
 }: {
   config = {
+
+    imports = [
+      ezModules.traefik
+    ];
+
+
     # Create a shared group for all NAS services
     users.groups.nasdaemons = { gid = 995; };
     users.users = {
@@ -154,6 +161,8 @@
 
     services.traefik = {
       enable = true;
+
+      podman.enable = true;
 
       staticConfigOptions = {
         entryPoints.http.address = ":80";

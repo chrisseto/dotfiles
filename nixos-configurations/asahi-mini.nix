@@ -8,7 +8,7 @@
 }: {
   imports = [
     ezModules.nas
-    ezModules.hermes
+    ezModules.gerrit
     inputs.microvm.nixosModules.host
     inputs.quadlet-nix.nixosModules.default
     inputs.nixos-apple-silicon.nixosModules.apple-silicon-support
@@ -88,7 +88,6 @@
     '';
   };
 
-
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
   powerManagement.cpuFreqGovernor = lib.mkDefault "ondemand";
 
@@ -139,16 +138,20 @@
   # accidentally delete configuration.nix.
   # system.copySystemConfiguration = true;
 
+  services.gerrit = {
+    enable = true;
+    dataDir = "/var/lib/gerrit";
+    hostName = "gerrit.home.seto.xyz";
+    # canonicalWebUrl = "https://gerrit.home.seto.xyz"; TODO
+    after = [ "external.mount" ];
+  };
+
   microvm.vms = {
     agent-sandbox = {
       flake = inputs.self;
       restartIfChanged = true;
       # updateFlake = "git+file:///home/chrisseto/.nixpkgs";
     };
-  };
-
-  services.hermes = {
-    enable = true;
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
