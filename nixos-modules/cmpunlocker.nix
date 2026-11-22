@@ -11,11 +11,10 @@
 #     enable = true;
 #     iommu = "amd";  # or "intel"
 #   };
-{
-  config,
-  lib,
-  pkgs,
-  ...
+{ config
+, lib
+, pkgs
+, ...
 }:
 let
   cfg = config.hardware.cmpunlocker;
@@ -69,34 +68,36 @@ let
     patchShebangs $out/bin/gen2-hammer
   '';
 
-  cmpNoBusReset = kernelPackages.callPackage (
-    { stdenv, kernel }:
-    stdenv.mkDerivation {
-      pname = "cmp-no-bus-reset";
-      version = kernel.version;
-      src = "${src}/driver/passthrough";
+  cmpNoBusReset = kernelPackages.callPackage
+    (
+      { stdenv, kernel }:
+      stdenv.mkDerivation {
+        pname = "cmp-no-bus-reset";
+        version = kernel.version;
+        src = "${src}/driver/passthrough";
 
-      nativeBuildInputs = kernel.moduleBuildDependencies;
-      hardeningDisable = [
-        "pic"
-        "format"
-      ];
+        nativeBuildInputs = kernel.moduleBuildDependencies;
+        hardeningDisable = [
+          "pic"
+          "format"
+        ];
 
-      makeFlags = kernel.makeFlags ++ [
-        "-C"
-        "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-        "M=$(PWD)"
-      ];
-      buildFlags = [ "modules" ];
+        makeFlags = kernel.makeFlags ++ [
+          "-C"
+          "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+          "M=$(PWD)"
+        ];
+        buildFlags = [ "modules" ];
 
-      installPhase = ''
-        runHook preInstall
-        install -D -m 0644 cmp_no_bus_reset.ko \
-          $out/lib/modules/${kernel.modDirVersion}/extra/cmp_no_bus_reset.ko
-        runHook postInstall
-      '';
-    }
-  ) { };
+        installPhase = ''
+          runHook preInstall
+          install -D -m 0644 cmp_no_bus_reset.ko \
+            $out/lib/modules/${kernel.modDirVersion}/extra/cmp_no_bus_reset.ko
+          runHook postInstall
+        '';
+      }
+    )
+    { };
 
   passthroughHelpers =
     pkgs.runCommand "cmpunlocker-passthrough-helpers"
