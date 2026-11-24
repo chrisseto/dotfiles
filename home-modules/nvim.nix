@@ -21,6 +21,7 @@ in
     unstable.neovim # Gotta use the bleeding edge.
     unstable.rustup # Many LSPs install via rust
     unstable.tree-sitter # required by nvim-treesitter.
+    pkgs.gcc # Required by nvim-treesitters to build parsers.
     pkgs.ncurses # Install a recent version of ncurses to get an updated terminfo db
 
     # Utilities used by plugins.

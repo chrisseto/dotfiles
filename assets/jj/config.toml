@@ -26,9 +26,6 @@ GO = 'glob:**/*.go'
 [revsets]
 "bookmark-advance-to" = 'heads(::@ ~ empty() ~ description(exact:""))'
 
-[revset-aliases]
-"immutable_heads()" = "builtin_immutable_heads() | (trunk().. & ~mine())"
-
 [template-aliases]
 'format_short_signature(signature)' = 'signature'
 "pr_msg" = '''
