@@ -1,16 +1,19 @@
 { pkgs
 , lib
 , config
+, inputs
 , ...
 }:
 let
   basePath = "${config.home.homeDirectory}/.nixpkgs/home-modules/claude";
   symlink = config.lib.file.mkOutOfStoreSymlink;
+  llm-agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
 
   home.packages = [
     pkgs.jq
+    llm-agents.claude-code
   ];
 
   home.file = {

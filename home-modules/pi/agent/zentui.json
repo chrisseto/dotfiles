@@ -46,7 +46,7 @@
       "style": "hidden"
     },
     "userMessages": {
-      "enabled": false,
+      "enabled": true,
       "style": "compact",
       "colorSource": "terminal",
       "styles": {
@@ -68,7 +68,7 @@
       }
     },
     "thinkingSteps": {
-      "enabled": true,
+      "enabled": false,
       "mode": "tree"
     },
     "workingLine": {

@@ -1,16 +1,23 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.6.1",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-opus-4-8",
+  "modelThinkingLevels": {
+      "vllm/inkling-2-mini": "high"
+  },
   "packages": [
-    "https://github.com/earendil-works/pi-claude-code",
     "npm:pi-zentui",
     "npm:pi-hermes-memory",
     "npm:pi-compact-tools",
     "npm:@plannotator/pi-extension",
     "npm:pi-web-access",
-    "npm:pi-subagents",
-    "npm:@gotgenes/pi-permission-system"
+    "npm:@gotgenes/pi-permission-system",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:modern-web-guidance",
+    "npm:pi-hashline-edit-pro",
+    "npm:@nicknisi/pi-ast-grep",
+    "https://github.com/chrisseto/pi-subagents",
+    "https://github.com/mrclrchtr/pi-claude-code@patched"
   ],
   "enableInstallTelemetry": false,
   "tuiMode": "regular",
@@ -19,7 +26,18 @@
   },
   "subagents": {
     "agentOverrides": {
-      "worker": { "thinking": "medium" }
+      "worker": {
+        "thinking": "medium"
+      }
     }
+  },
+  "hideThinkingBlock": true,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "44.0.2",
+    "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.10",
+    "{\"source\":\"npm:pi-compact-tools\",\"scope\":\"user\"}": "0.18.0",
+    "{\"source\":\"https://github.com/chrisseto/pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   }
 }

@@ -1,0 +1,4 @@
+{
+	"worktreeProvider": "jj",
+	"worktreeBranchPrefix": "subagent/"
+}
