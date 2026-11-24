@@ -100,13 +100,13 @@ in
       "logseq" # Note App of choice.
       "monitorcontrol" # Allows control over external monitors with builtin buttons (Brightness, Volume, etc). https://github.com/MonitorControl/MonitorControl
       "spotify"
+      "tailscale"
       "wezterm@nightly" # Terminal Emulator. https://wezfurlong.org/wezterm/index.html
       "zotero@beta"
       { name = "nikitabobko/tap/aerospace"; greedy = true; trusted = true; } # i3 like tiling window manager for macOS.
     ];
 
     masApps = {
-      "Tailscale" = 1475387142; # VPN access. Also available as a cask. https://tailscale.com/
       "Email Me" = 1090744587; # Cute app for quickly sending notes to an email address. https://www.emailmeapp.net/faq
     };
   };
