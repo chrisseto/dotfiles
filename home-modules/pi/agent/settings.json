@@ -11,14 +11,15 @@
     "npm:pi-compact-tools",
     "npm:@plannotator/pi-extension",
     "npm:pi-web-access",
-    "npm:@gotgenes/pi-permission-system",
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:modern-web-guidance",
     "npm:pi-hashline-edit-pro",
     "npm:@nicknisi/pi-ast-grep",
     "https://github.com/chrisseto/pi-subagents",
     "https://github.com/mrclrchtr/pi-claude-code@patched"
-  ],
+    "npm:@gotgenes/pi-permission-system",
+    "http://git.home.seto.xyz/gerrit-mirror/pi-gerrit.git"
+  ]
   "enableInstallTelemetry": false,
   "tuiMode": "regular",
   "warnings": {

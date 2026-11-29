@@ -37,6 +37,7 @@
 		"source_check": "allow",
 		"plannotator": "allow",
 		"memory_add": "allow",
+		"memory_search": "allow",
 		"bash": {
 			"*": "allow",
 			"bazel *": "allow",
