@@ -8,7 +8,7 @@
 }: {
   imports = [
     ezModules.nas
-    ezModules.gerrit
+    ezModules.vcs
     # ezModules.logseq
     inputs.microvm.nixosModules.host
     inputs.quadlet-nix.nixosModules.default
@@ -132,12 +132,53 @@
   # accidentally delete configuration.nix.
   # system.copySystemConfiguration = true;
 
-  services.gerrit = {
+  services.traefik = {
+    staticConfigOptions = {
+      entrypoints.tcp.address = ":29418";
+    };
+  };
+
+  services.vcs = {
     enable = true;
-    dataDir = "/var/lib/gerrit";
-    hostName = "gerrit.home.seto.xyz";
-    # canonicalWebUrl = "https://gerrit.home.seto.xyz"; TODO
     after = [ "external.mount" ];
+
+    ldap = { };
+
+    forgejo = {
+      enable = true;
+      dataDir = "/var/lib/forgejo";
+      rootUrl = "http://git.home.seto.xyz";
+      labels = {
+        "traefik.enable" = "true";
+        "traefik.http.services.forgejo.loadbalancer.server.port" = "3000";
+        "traefik.http.routers.forgejo.rule" = "Host(`git.home.seto.xyz`)";
+        "traefik.http.routers.forgejo.entrypoints" = "http";
+        "traefik.http.routers.forgejo.service" = "forgejo";
+      };
+    };
+
+    gerrit = {
+      enable = true;
+      dataDir = "/var/lib/gerrit";
+      # TODO https
+      canonicalWebUrl = "http://gerrit.home.seto.xyz";
+      labels = {
+        "traefik.enable" = "true";
+        "traefik.http.services.gerrit.loadbalancer.server.port" = "8080";
+        "traefik.tcp.services.gerrit-ssh.loadbalancer.server.port" = "29418";
+
+        # SSH Access: No SNI available over SSH, HostSNI is effectively "true".
+        "traefik.tcp.routers.gerrit-ssh.rule" = "HostSNI(`*`)";
+        "traefik.tcp.routers.gerrit-ssh.entrypoints" = "tcp";
+        "traefik.tcp.routers.gerrit-ssh.service" = "gerrit-ssh";
+
+        # Web Access: Traefik performs basic auth.
+        "traefik.http.routers.gerrit-web.rule" = "Host(`gerrit.home.seto.xyz`)";
+        "traefik.http.routers.gerrit-web.entrypoints" = "http";
+        "traefik.http.routers.gerrit-web.service" = "gerrit";
+      };
+    };
+
   };
 
   microvm.vms = {

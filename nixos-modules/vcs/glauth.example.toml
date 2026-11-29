@@ -1,0 +1,105 @@
+#################
+# glauth.conf
+
+#################
+# General configuration.
+debug = true
+# syslog = true
+watchconfig = true
+
+#################
+# Server configuration.
+[ldap]
+  enabled = true
+  listen = "0.0.0.0:3893"
+
+#################
+# Enable and configure the optional REST API here.
+[api]
+  enabled = true
+  tls = false # enable TLS for production!!
+  listen = "0.0.0.0:5555"
+
+#################
+# The backend section controls the data store.
+[backend]
+  datastore = "config"
+  baseDN = "dc=glauth,dc=com"
+
+[behaviors]
+  LimitFailedBinds = false
+
+# ---- groups ----
+[[groups]]
+  name = "people"
+  gidnumber = 5500
+
+[[groups]]
+  name = "agents"
+  gidnumber = 5501
+
+[[groups]]
+  name = "svcaccts"
+  gidnumber = 5502
+
+[[groups]]
+  name = "gerrit-users"
+  gidnumber = 5601
+
+[[groups]]
+  name = "gerrit-admins"
+  gidnumber = 5602
+
+[[groups]]
+  name = "forgejo-users"
+  gidnumber = 5611
+
+[[groups]]
+  name = "forgejo-admins"
+  gidnumber = 5612
+
+#################
+# The users section contains a hardcoded list of valid users.
+#   to create a passSHA256:   echo -n "mysecret" | openssl dgst -sha256
+
+######### Service Accounts (5502, 510*)
+
+#  Gerrit Auth
+[[users]]
+  name = "gerrit-bind"
+  uidnumber = 5101
+  primarygroup = 5502
+  passsha256 = "<password>"
+  [[users.capabilities]]
+  action = "search"
+  object = "*"
+
+# Forgejo Auth
+[[users]]
+  name = "forgejo-bind"
+  uidnumber = 5102
+  primarygroup = 5502
+  passsha256 = "<password>"
+  [[users.capabilities]]
+  action = "search"
+  object = "*"
+
+######### Human Users (5500, 520*)
+[[users]]
+  name = "Admin"
+  mail = "<email>"
+  givenname = "First"
+  sn = "Last"
+  uidnumber = 5201
+  primarygroup = 5500
+  othergroups = [5601, 5602, 5611, 5612]
+  passsha256 = "<password>"
+
+######### Agents Users (5502, 540*)
+
+[[users]]
+  name = "asahi-mini"
+  uidnumber = 5401
+  primarygroup = 5502
+  othergroups = [5601, 5611]
+  passsha256 = "<password>"

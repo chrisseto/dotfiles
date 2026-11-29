@@ -4,11 +4,11 @@
 , ezModules
 , ...
 }: {
-  config = {
+  imports = [
+    ezModules.traefik
+  ];
 
-    imports = [
-      ezModules.traefik
-    ];
+  config = {
 
 
     # Create a shared group for all NAS services
