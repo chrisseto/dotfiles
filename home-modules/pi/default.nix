@@ -21,6 +21,7 @@ let
     if type == "directory"
     then lib.concatMapAttrs (child: _: link "${name}/${child}") (builtins.readDir (src + "/${name}"))
     else link name;
+  unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   # Headless machines hand Plannotator reviews to the Herdr app, which forwards
@@ -28,18 +29,16 @@ in
   imports = [ ./herdr-plannotator.nix ];
 
   home.packages = [
-    inputs.inspect.packages.${pkgs.system}.default
     # TODO: Are these worth the compile time??
     # inputs.inspect.packages.${pkgs.system}.default
     # inputs.sem.packages.${pkgs.system}.default
     # inputs.weave.packages.${pkgs.system}.default
     inputs.pi.packages.${pkgs.system}.default
-    inputs.sem.packages.${pkgs.system}.default
-    inputs.weave.packages.${pkgs.system}.default
     pkgs.nodejs # pi shells out to npm to install packages declared in settings.json.
     pkgs.python3 # required for plannotator.
     pkgs.gnumake # required for node-pty
     pkgs.jjc # hunk-level pick/drop/fold for jj, used by the jj-vcs skill.
+    unstable.forgejo-cli # `fj` for Forgejo issue tracking
 
     # Binaries for the npm:@plannotator/pi-extension pi package.
     # TODO: the extension (installed by pi from agent/settings.json) and this

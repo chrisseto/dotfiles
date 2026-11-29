@@ -1,9 +1,9 @@
 {
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-opus-4-8",
   "modelThinkingLevels": {
-      "vllm/inkling-2-mini": "high"
+    "vllm/inkling-2-mini": "high"
   },
   "packages": [
     "npm:pi-zentui",
@@ -16,10 +16,10 @@
     "npm:pi-hashline-edit-pro",
     "npm:@nicknisi/pi-ast-grep",
     "https://github.com/chrisseto/pi-subagents",
-    "https://github.com/mrclrchtr/pi-claude-code@patched"
+    "https://github.com/mrclrchtr/pi-claude-code@patched",
     "npm:@gotgenes/pi-permission-system",
-    "http://git.home.seto.xyz/gerrit-mirror/pi-gerrit.git"
-  ]
+	"https://github.com/chrisseto/pi-gerrit.git"
+  ],
   "enableInstallTelemetry": false,
   "tuiMode": "regular",
   "warnings": {
@@ -36,8 +36,8 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "44.0.2",
-    "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.10",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "46.1.1",
+    "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.11",
     "{\"source\":\"npm:pi-compact-tools\",\"scope\":\"user\"}": "0.18.0",
     "{\"source\":\"https://github.com/chrisseto/pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   }

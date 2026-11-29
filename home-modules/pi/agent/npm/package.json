@@ -2,7 +2,7 @@
   "name": "pi-extensions",
   "private": true,
   "dependencies": {
-    "@gotgenes/pi-permission-system": "^44.0.2",
+    "@gotgenes/pi-permission-system": "^46.1.1",
     "@juicesharp/rpiv-ask-user-question": "^2.16.0",
     "@nicknisi/pi-ast-grep": "^0.3.10",
     "@plannotator/pi-extension": "^0.29.5",
@@ -12,7 +12,7 @@
     "pi-hermes-memory": "^0.11.0",
     "pi-subagents": "^0.90.0",
     "pi-web-access": "^0.48.0",
-    "pi-zentui": "^0.34.0"
+    "pi-zentui": "^0.35.0"
   },
   "allowScripts": {
     "better-sqlite3@13.0.3": true,
