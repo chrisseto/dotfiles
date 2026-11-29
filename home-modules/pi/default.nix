@@ -29,12 +29,17 @@ in
 
   home.packages = [
     inputs.inspect.packages.${pkgs.system}.default
+    # TODO: Are these worth the compile time??
+    # inputs.inspect.packages.${pkgs.system}.default
+    # inputs.sem.packages.${pkgs.system}.default
+    # inputs.weave.packages.${pkgs.system}.default
     inputs.pi.packages.${pkgs.system}.default
     inputs.sem.packages.${pkgs.system}.default
     inputs.weave.packages.${pkgs.system}.default
     pkgs.nodejs # pi shells out to npm to install packages declared in settings.json.
     pkgs.python3 # required for plannotator.
     pkgs.gnumake # required for node-pty
+    pkgs.jjc # hunk-level pick/drop/fold for jj, used by the jj-vcs skill.
 
     # Binaries for the npm:@plannotator/pi-extension pi package.
     # TODO: the extension (installed by pi from agent/settings.json) and this

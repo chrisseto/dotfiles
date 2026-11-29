@@ -1,7 +1,6 @@
 {
 	"debugLog": false,
 	"permissionReviewLog": true,
-	"yoloMode": false,
 	"piInfrastructureReadPaths": [
 		"$HOME/.pi",
 		"$HOME/.nixpkgs/home-modules/pi"

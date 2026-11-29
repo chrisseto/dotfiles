@@ -8,5 +8,6 @@ in
   herdr-core = final.callPackage ../../packages/herdr-core/package.nix { };
   # jip (and its deps) require a newer Go patch release than stable ships.
   jip = final.callPackage ../../packages/jip/package.nix { inherit (unstable) buildGoModule; };
+  jjc = final.callPackage ../../packages/jjc/package.nix { };
   plannotator = final.callPackage ../../packages/plannotator/package.nix { };
 }
