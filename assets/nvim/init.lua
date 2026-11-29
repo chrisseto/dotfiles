@@ -363,9 +363,7 @@ require("lazy").setup({
 		lazy = true,
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-
 			"dlyongemallo/diffview.nvim",
-
 			"ibhagwan/fzf-lua",
 		},
 		cmd = "Neojj",
@@ -379,6 +377,16 @@ require("lazy").setup({
 			log_pager = { "delta", "--width", "117" },
 			diff_viewer = "diffview", -- codediff is cool but diffview works better with neogit.
 		},
+	},
+	{
+		"julienvincent/hunk.nvim",
+		dependencies = {
+			"MunifTanjim/nui.nvim"
+		},
+		cmd = { "HunkDiffView", "HunkDiffEditor" },
+		config = function()
+			require("hunk").setup() -- optional
+		end,
 	},
 	{
 		"pwntester/octo.nvim",

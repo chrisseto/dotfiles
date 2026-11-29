@@ -14,6 +14,7 @@ email = "chriskseto@gmail.com"
 pager = "delta"
 diff-formatter = ":git"
 # conflict-marker-style = "git"
+diff-editor = ["nvim", "-c", "HunkDiffEditor $left $right $output"]
 
 [git]
 colocate = true
@@ -60,9 +61,15 @@ merge-args = [
 merge-tool-edits-conflict-markers = true
 conflict-marker-style = "git"
 
-[merge-tools.weave]
-program = "weave-driver"
-merge-args = ["$base", "$left", "$right", "-o", "$output", "-l", "$marker_length", "-p", "$path"]
-merge-conflict-exit-codes = [1]
-merge-tool-edits-conflict-markers = true
-conflict-marker-style = "git"
+[merge-tools.hunk]
+program = "sh"
+diff-invocation-mode = "dir"
+diff-do-chdir = false
+conflict-marker-style = "snapshot"
+diff-args = [
+  "-c",
+  'exec nvim -c "HunkDiffView $1 $2" </dev/tty >/dev/tty',
+  "hunk-difftool",
+  "$left",
+  "$right",
+]
