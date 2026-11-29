@@ -1,4 +1,10 @@
 #:schema https://docs.jj-vcs.dev/latest/config-schema.json
+# https://github.com/emilien-jegou/oyui
+# https://github.com/ethanal/jj-stamp
+# https://github.com/papertigers/jj-spr/tree/native-stacks
+# https://github.com/david-crespo/jjack
+# https://github.com/ethanal/dotfiles/blob/main/jj-config.toml
+# https://github.com/thoughtpolice/a/blob/canon/tilde/aseipp/dotfiles/jj/config.toml
 
 [user]
 name = "Chris Seto"
