@@ -72,6 +72,17 @@ in
     };
   };
 
+  # Populates /bin and /usr/bin from the requesting process's PATH, for tools
+  # that hardcode FHS paths. Bazel's linux-sandbox startup probe runs a literal
+  # /bin/true; without it bazel silently falls back to processwrapper-sandbox.
+  # The fallback covers callers whose PATH doesn't include coreutils.
+  services.envfs = {
+    enable = true;
+    extraFallbackPathCommands = ''
+      ln -s ${pkgs.coreutils}/bin/true $out/true
+    '';
+  };
+
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
