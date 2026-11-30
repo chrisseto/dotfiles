@@ -13,6 +13,9 @@ watchconfig = true
   enabled = true
   listen = "0.0.0.0:3893"
 
+[ldaps]
+  enabled = false
+
 #################
 # Enable and configure the optional REST API here.
 [api]
