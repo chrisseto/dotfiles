@@ -12,9 +12,8 @@ email = "chriskseto@gmail.com"
 
 [ui]
 pager = "delta"
-diff-formatter = ":git"
-# conflict-marker-style = "git"
-diff-editor = ["nvim", "-c", "HunkDiffEditor $left $right $output"]
+diff-editor = "hunk"
+diff-formatter = "hunk"
 
 [git]
 colocate = true
@@ -66,6 +65,15 @@ program = "sh"
 diff-invocation-mode = "dir"
 diff-do-chdir = false
 conflict-marker-style = "snapshot"
+# Used by split/squash -i/diffedit; program is sh, so wrap like diff-args.
+edit-args = [
+  "-c",
+  'exec nvim -c "HunkDiffEditor $1 $2 $3"',
+  "hunk-diffedit",
+  "$left",
+  "$right",
+  "$output",
+]
 diff-args = [
   "-c",
   'exec nvim -c "HunkDiffView $1 $2" </dev/tty >/dev/tty',

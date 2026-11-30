@@ -381,7 +381,7 @@ require("lazy").setup({
 	{
 		"julienvincent/hunk.nvim",
 		dependencies = {
-			"MunifTanjim/nui.nvim"
+			"MunifTanjim/nui.nvim",
 		},
 		cmd = { "HunkDiffView", "HunkDiffEditor" },
 		config = function()
