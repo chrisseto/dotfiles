@@ -10,4 +10,5 @@ in
   jip = final.callPackage ../../packages/jip/package.nix { inherit (unstable) buildGoModule; };
   jjc = final.callPackage ../../packages/jjc/package.nix { };
   plannotator = final.callPackage ../../packages/plannotator/package.nix { };
+  smolctl = final.callPackage ../../packages/smolctl/package.nix { flake = inputs.self; };
 }

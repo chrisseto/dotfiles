@@ -495,6 +495,7 @@
         "quadlet-nix": "quadlet-nix",
         "rust-overlay": "rust-overlay",
         "sem": "sem",
+        "smolvm": "smolvm",
         "systems": "systems_2",
         "weave": "weave"
       }
@@ -568,6 +569,26 @@
       "original": {
         "owner": "Ataraxy-Labs",
         "repo": "sem",
+        "type": "github"
+      }
+    },
+    "smolvm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797107763,
+        "narHash": "sha256-Feo/0qTMLad6cBAA+v2y/6ARa7QD8UWc0y8kh94Sas0=",
+        "owner": "smol-machines",
+        "repo": "smolvm",
+        "rev": "c1471ada7756785c64152d5aa1b51a01ca24defd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "smol-machines",
+        "repo": "smolvm",
         "type": "github"
       }
     },

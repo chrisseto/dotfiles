@@ -2,14 +2,20 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
+
     flake-parts.url = "github:hercules-ci/flake-parts";
+
     ez-configs.url = "github:ehllie/ez-configs";
     ez-configs.inputs.flake-parts.follows = "flake-parts";
     ez-configs.inputs.nixpkgs.follows = "nixpkgs";
+
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.flake-parts.follows = "flake-parts";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs-unstable";
     llm-agents.inputs.systems.follows = "systems";
+
+    smolvm.url = "github:smol-machines/smolvm";
+    smolvm.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     microvm = {
       url = "github:microvm-nix/microvm.nix";
@@ -151,6 +157,8 @@
           agent-sandbox.userHomeModules = {
             chrisseto = "asahi-mini";
           };
+
+          smolagent = { };
 
           redpanda-devbox.userHomeModules = {
             chrisseto = "redpanda-devbox";
