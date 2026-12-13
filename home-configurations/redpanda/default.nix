@@ -2,7 +2,7 @@
 , lib
 , inputs
 , ezModules
-, symlinkable
+, config
 , ...
 }:
 let
@@ -17,7 +17,7 @@ in
   ];
 
   programs.fish.shellInit = lib.mkAfter ''
-    set -p fish_function_path ${symlinkable ./fish/functions}
+    set -p fish_function_path ${config.links.path ./fish/functions}
   '';
 
   home.packages = [

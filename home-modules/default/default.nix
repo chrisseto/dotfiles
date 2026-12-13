@@ -2,14 +2,13 @@
 , lib
 , pkgs
 , inputs
-, flakeRoot
-, symlinkable
 , ...
 }:
 let
   unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
+  imports = [ ../links ];
 
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
@@ -149,8 +148,8 @@ in
     enable = true;
 
     shellInit = lib.mkBefore ''
-      set -p fish_function_path ${symlinkable ./fish/functions}
-      set -p fish_complete_path ${symlinkable ./fish/completions}
+      set -p fish_function_path ${config.links.path ./fish/functions}
+      set -p fish_complete_path ${config.links.path ./fish/completions}
     '';
 
     interactiveShellInit = ''
@@ -211,35 +210,17 @@ in
     ];
   };
 
-  # The previous iteration of this repo was managed by stow. To ease
-  # the transition, just symlink the old configurations.
-  home.file.".config/tmux".source = ../../assets/tmux;
-  home.file.".gitconfig".source = ../../assets/git/.gitconfig;
-  home.file.".gitignore_global".source = ../../assets/git/.gitignore_global;
-
-  # Use (abuse?) a helper in home manager to symlink directly to the config
-  # file within the repository. This allows programs to modify ~/.config
-  # directly and have those changes get tracked by this respository. On the
-  # downside, this repository MUST be cloned to ~/.nixpkgs to work correctly,
-  # which is a bit less than ideal.
-  # See https://github.com/nix-community/home-manager/issues/2085
-  # It may be preferable to instead use something that ensures ~/.nixpkgs
-  # exists as a git repository (not changing it if it already exists!!) which
-  # would allow this type of symlinking to be acceptable..
-  # See https://www.foodogsquared.one/posts/2023-03-24-managing-mutable-files-in-nixos/
-  # TODO switch to xdg.file
-  home.file.".bin".source = config.lib.file.mkOutOfStoreSymlink (symlinkable ../../assets/bin);
-  home.file.".config/helix".source = config.lib.file.mkOutOfStoreSymlink (symlinkable ../../assets/helix);
-  home.file.".config/wezterm".source = config.lib.file.mkOutOfStoreSymlink (symlinkable ../../assets/wezterm);
-  home.file.".config/jj/conf.d".source = config.lib.file.mkOutOfStoreSymlink (symlinkable ../../assets/jj/conf.d);
-  home.file.".config/jj/config.toml".source = config.lib.file.mkOutOfStoreSymlink (symlinkable ../../assets/jj/config.toml);
-
-  # Maps a path within the flake's store copy to its location in the ~/.nixpkgs
-  # checkout, for live editable files.
-  _module.args.symlinkable = path:
-    let
-      rel = lib.removePrefix "${flakeRoot}/" (toString path);
-    in
-    assert rel != toString path;
-    "${config.home.homeDirectory}/.nixpkgs/${rel}";
+  # Configuration lives in this repository and is linked into place by the
+  # `links` module (see ../links): live symlinks into ~/.nixpkgs by default,
+  # so programs can edit their config in place and the changes are tracked
+  # here, or store copies when links.mode = "store".
+  links.home.".bin" = ../../assets/bin;
+  links.home.".gitconfig" = ../../assets/git/.gitconfig;
+  links.home.".gitignore_global" = ../../assets/git/.gitignore_global;
+  links.xdg.config."helix" = ../../assets/helix;
+  links.xdg.config."tmux" = ../../assets/tmux;
+  links.xdg.config."wezterm" = ../../assets/wezterm;
+  # jj writes per-repo state to ~/.config/jj/repos/, so ~/.config/jj must be
+  # a real directory: not a link into the checkout or a read-only store copy.
+  links.xdg.config."jj" = { source = ../../assets/jj; expand = 1; };
 }

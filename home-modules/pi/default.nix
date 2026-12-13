@@ -1,26 +1,8 @@
 { pkgs
-, lib
-, config
 , inputs
 , ...
 }:
 let
-  # Everything (git-tracked) under ./agent gets symlinked into ~/.pi/agent.
-  # Only configuration lives here; state and secrets (auth.json, sessions/,
-  # npm/, git/, memory dirs, ...) stay local in ~/.pi/agent and never enter
-  # the repository. Use `pi-adopt` to move new plugin configs into the repo.
-  src = ./agent;
-  basePath = "${config.home.homeDirectory}/.nixpkgs/home-modules/pi/agent";
-  symlink = config.lib.file.mkOutOfStoreSymlink;
-  link = rel: { ".pi/agent/${rel}".source = symlink "${basePath}/${rel}"; };
-
-  # Top-level files are linked directly. Directories (skills/, prompts/,
-  # extensions/, ...) have their children linked individually so pi and
-  # plugins can still write alongside them.
-  linkEntry = name: type:
-    if type == "directory"
-    then lib.concatMapAttrs (child: _: link "${name}/${child}") (builtins.readDir (src + "/${name}"))
-    else link name;
   unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
@@ -53,5 +35,18 @@ in
     PLANNOTATOR_UPDATE_CHECK = "0";
   };
 
-  home.file = lib.concatMapAttrs linkEntry (builtins.readDir src);
+  # Everything (git-tracked) under ./agent gets linked into ~/.pi/agent.
+  # Only configuration lives here; state and secrets (auth.json, sessions/,
+  # npm/, git/, memory dirs, ...) stay local in ~/.pi/agent and never enter
+  # the repository. Use `pi-adopt` to move new plugin configs into the repo.
+  #
+  # Top-level files are linked directly. Directories (skills/, prompts/,
+  # extensions/, ...) have their children linked individually so pi and
+  # plugins can still write alongside them.
+  links.home.".pi/agent" = { source = ./agent; expand = 2; };
+  # The plugin writes logs/ next to its config.
+  links.home.".pi/agent/extensions/pi-permission-system" = {
+    source = ./agent/extensions/pi-permission-system;
+    expand = 1;
+  };
 }

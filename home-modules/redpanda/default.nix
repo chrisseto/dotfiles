@@ -1,4 +1,4 @@
-{ pkgs, symlinkable, ... }:
+{ config, pkgs, ... }:
 {
 
   home.packages = [
@@ -6,6 +6,6 @@
   ];
 
   programs.fish.shellInit = ''
-    set -p fish_function_path ${symlinkable ./fish/functions}
+    set -p fish_function_path ${config.links.path ./fish/functions}
   '';
 }
