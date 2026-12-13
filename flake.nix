@@ -161,6 +161,11 @@
       perSystem = { pkgs, lib, system, inputs', ... }: {
         formatter = pkgs.nixpkgs-fmt;
 
+        checks.links = import ./home-modules/links/tests {
+          inherit pkgs lib flakeRoot;
+          inherit (inputs) home-manager;
+        };
+
         packages =
           let
             local = import ./overlays/local inputs pkgs pkgs;
