@@ -92,4 +92,7 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKn3yk0zGVSxD+S7xjvWD+GNhP938kp21dHgUPNknTN2"
     ];
   };
+
+  # The VM has no ~/.nixpkgs checkout to link into; ship store copies instead.
+  home-manager.users.chrisseto.links.mode = "store";
 }
